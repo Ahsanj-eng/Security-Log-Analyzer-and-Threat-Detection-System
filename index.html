@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self'; script-src 'self';">
+  <title>Security Log Analyzer</title>
+  <link rel="stylesheet" href="gsap-theme.css">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"><span></span></div>
+  <div class="run-progress" aria-hidden="true"></div>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img"><path d="M12 2 20 5v6c0 5.1-3.4 9.8-8 11-4.6-1.2-8-5.9-8-11V5l8-3Zm0 3.1L7 7v4c0 3.4 2.1 6.6 5 7.7 2.9-1.1 5-4.3 5-7.7V7l-5-1.9Zm-1 3.4h2v5h-2v-5Zm0 7h2v2h-2v-2Z"/></svg>
+      </div>
+      <div>
+        <strong>SECURITY</strong>
+        <small>LOG ANALYZER</small>
+      </div>
+    </div>
+
+    <nav aria-label="Primary navigation">
+      <a class="active" href="#dashboard"><span class="nav-icon">▦</span><span>Dashboard</span></a>
+      <a href="#events"><span class="nav-icon">▤</span><span>Security Events</span></a>
+      <a href="#details"><span class="nav-icon">⌕</span><span>Event Details</span></a>
+    </nav>
+
+    <div class="sidebar-status">
+      <span class="status-dot"></span>
+      <div><small>LOCAL ANALYSIS</small><strong>System Ready</strong></div>
+    </div>
+  </aside>
+
+  <main class="main" id="dashboard">
+    <header>
+      <button class="mobile-menu" id="mobileMenuBtn" type="button" aria-label="Toggle navigation">☰</button>
+      <div class="title-block">
+        <p class="eyebrow">WINDOWS SECURITY <span>/</span> OVERVIEW</p>
+        <h1>Security Dashboard</h1>
+        <p class="subtitle">Security log analysis &amp; threat detection</p>
+      </div>
+      <button id="runBtn" type="button"><span class="button-icon">↻</span><span>Analyze Logs</span></button>
+    </header>
+
+    <section class="stats" aria-label="Security summary">
+      <article class="card stat-card">
+        <div class="stat-top"><span>Total Events</span><i class="stat-icon">◎</i></div>
+        <h2 id="totalEvents">—</h2>
+        <small>Recognized events</small>
+        <div class="card-accent"></div>
+      </article>
+      <article class="card stat-card">
+        <div class="stat-top"><span>Successful Logins</span><i class="stat-icon success">✓</i></div>
+        <h2 id="successLogins">—</h2>
+        <small>Event ID 4624</small>
+        <div class="card-accent"></div>
+      </article>
+      <article class="card stat-card">
+        <div class="stat-top"><span>Failed Logins</span><i class="stat-icon warning">!</i></div>
+        <h2 id="failedLogins">—</h2>
+        <small>Event ID 4625</small>
+        <div class="card-accent"></div>
+      </article>
+      <article class="card stat-card">
+        <div class="stat-top"><span>Privilege Events</span><i class="stat-icon danger">◆</i></div>
+        <h2 id="privilegeEvents">—</h2>
+        <small>Event ID 4672</small>
+        <div class="card-accent"></div>
+      </article>
+    </section>
+
+    <section class="content">
+      <article class="panel categories-panel">
+        <div class="panel-heading"><div><p class="panel-kicker">DISTRIBUTION</p><h3>Event Categories</h3></div></div>
+        <div class="event-row"><span><i class="legend-dot blue"></i>Successful Logins</span><strong id="successValue">—</strong></div>
+        <div class="event-row"><span><i class="legend-dot amber"></i>Failed Logins</span><strong id="failedValue">—</strong></div>
+        <div class="event-row"><span><i class="legend-dot coral"></i>Special Privileges</span><strong id="privilegeValue">—</strong></div>
+        <div class="event-row"><span><i class="legend-dot violet"></i>Process Creation</span><strong id="processEvents">—</strong></div>
+      </article>
+
+      <article class="panel alerts-panel">
+        <div class="panel-heading"><div><p class="panel-kicker">INVESTIGATION</p><h3>Threat Alerts</h3></div></div>
+        <div id="alertList"><div class="empty-state"><span class="empty-icon">◇</span><p>No analysis performed yet.</p></div></div>
+        <p class="note">Alerts are investigation indicators, not proof of an attack.</p>
+      </article>
+    </section>
+
+    <section class="panel events-panel" id="events">
+      <div class="section-heading">
+        <div><p class="panel-kicker">EVENT STREAM</p><h3>Security Events</h3><p id="eventCount">No events loaded</p></div>
+        <label class="search-wrap" for="searchInput">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="searchInput" placeholder="Search Event ID, username, IP...">
+        </label>
+      </div>
+
+      <div class="table-wrapper">
+        <table>
+          <thead><tr><th>Event ID</th><th>Date &amp; Time</th><th>Username</th><th>Computer</th><th>Logon Type</th><th>Source IP</th></tr></thead>
+          <tbody id="eventTableBody"><tr><td colspan="6" class="empty">Click Analyze Logs to load events.</td></tr></tbody>
+        </table>
+      </div>
+      <div class="pagination">
+        <button id="prevPage" type="button" disabled>← <span>Previous</span></button>
+        <span id="pageInfo">Page 1 of 1</span>
+        <button id="nextPage" type="button" disabled><span>Next</span> →</button>
+      </div>
+    </section>
+
+    <section class="panel details-panel" id="details">
+      <div class="section-heading">
+        <div><p class="panel-kicker">FORENSIC VIEW</p><h3>Complete Event Details</h3><p id="selectedEventLabel">Select an event from the table.</p></div>
+      </div>
+
+      <div class="details-grid">
+        <div class="detail-box"><span>Event ID</span><strong id="detailEventId">—</strong></div>
+        <div class="detail-box"><span>Record ID</span><strong id="detailRecordId">—</strong></div>
+        <div class="detail-box"><span>Username</span><strong id="detailUsername">—</strong></div>
+        <div class="detail-box"><span>Computer</span><strong id="detailComputer">—</strong></div>
+        <div class="detail-box"><span>Logon Type</span><strong id="detailLogonType">—</strong></div>
+        <div class="detail-box"><span>Source IP</span><strong id="detailIP">—</strong></div>
+        <div class="detail-box"><span>Process Name</span><strong id="detailProcess">—</strong></div>
+        <div class="detail-box"><span>Date &amp; Time</span><strong id="detailTime">—</strong></div>
+      </div>
+
+      <h4>Complete Raw XML</h4>
+      <pre id="xmlDetails">Select an event to view its complete XML.</pre>
+    </section>
+
+    <section class="panel output-panel">
+      <div class="panel-heading"><div><p class="panel-kicker">EXECUTION LOG</p><h3>Backend Output</h3></div></div>
+      <pre id="rawOutput">Click Analyze Logs to start analysis.</pre>
+    </section>
+
+    <footer>
+      <span>SECURITY LOG ANALYSIS &amp; THREAT DETECTION</span>
+      <span class="edition">Windows MASM Edition</span>
+    </footer>
+  </main>
+
+  <script src="node_modules/gsap/dist/gsap.min.js"></script>
+  <script src="node_modules/gsap/dist/ScrollTrigger.min.js"></script>
+  <script src="renderer-gsap.js"></script>
+</body>
+</html>

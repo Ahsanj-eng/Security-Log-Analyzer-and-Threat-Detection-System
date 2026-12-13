@@ -1,0 +1,5 @@
+Start-Process powershell -Verb RunAs -ArgumentList "-NoExit", "-Command", "Set-Location '$PWD'"
+
+
+for /L %i in (1,1,10) do runas /user:FakeUser cmd
+

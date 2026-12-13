@@ -1,0 +1,40 @@
+{
+  "name": "security-log-analyzer",
+  "version": "1.0.0",
+  "description": "Windows Security Log Analysis and Threat Detection",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.securityanalyzer.desktop",
+    "productName": "Security Log Analyzer",
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "gsap-theme.css",
+      "node_modules/gsap/dist/**",
+      "renderer.js",
+      "renderer-gsap.js",
+      "backend/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  },
+  "dependencies": {
+    "gsap": "^3.13.0"
+  }
+}
