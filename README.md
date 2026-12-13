@@ -1,2 +1,2 @@
 # Security-Log-Analyzer-and-Threat-Detection-System
-A security log analysis system for detecting suspicious activities and potential security threats.
+A Windows-based Security Log Analyzer that uses MASM Assembly and Electron to analyze Windows Security Event Logs, detect suspicious activities, and display security events through an interactive dashboard.
